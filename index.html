@@ -1,0 +1,154 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hangout Invitation</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#2a1248,#5b2ca0,#9b7cff);overflow:hidden;color:#fff}
+.stars{position:fixed;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:70px 70px;animation:drift 40s linear infinite;opacity:.35}
+.stars:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:110px 110px;animation:twinkle 2.5s ease-in-out infinite alternate;opacity:.5}
+@keyframes drift{to{transform:translateY(180px)}} @keyframes twinkle{from{opacity:.2}to{opacity:.7}}
+.page{display:none;height:100vh;align-items:center;justify-content:center;padding:20px}.active{display:flex;animation:pop .7s ease forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(40px) scale(.95)}70%{transform:translateY(-6px) scale(1.02)}100%{opacity:1;transform:none}}
+.card{max-width:720px;width:100%;padding:28px;border-radius:24px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);box-shadow:0 0 30px rgba(180,120,255,.5);animation:glow 3s infinite}
+@keyframes glow{50%{box-shadow:0 0 45px rgba(200,160,255,.9)}}
+h1,h2{text-shadow:0 0 12px #d8c2ff}
+button,select{padding:12px 18px;border:none;border-radius:24px;margin:8px} .yes{background:#b388ff;color:#fff;box-shadow:0 0 15px #c9a7ff} .no{position:relative}
+canvas{position:fixed;inset:0;pointer-events:none} img{max-width:220px;animation:bounce 1s} @keyframes bounce{50%{transform:translateY(-12px)}}
+</style></head><body><div class=stars></div><canvas id=cv></canvas>
+
+<section id=p1 class="page active"><div class=card><h1>💜 Hi!</h1><p>I made something just for you...</p><button onclick="go('p2')">Continue ✨</button></div></section>
+
+<section id=p2 class=page><div class=card><h2>Would you like to go "Hangout" with me?</h2><button class=yes onclick="yes()">Yes 💜</button><button class=no id=no>No</button></div></section>
+
+
+<section id=p3 class=page><div class=card>
+<h2>YAY! 🎉</h2><img src="cat-jump.gif" alt="Happy Cat">
+
+<p style="font-size:13px;color:#ddd;margin-top:6px;">
+<h2>Damn... You clicked Yes? (😆)
+</p>
+
+<p style="font-size:13px;color:#ddd;margin-top:6px;">
+✔️ Please Select a Date, Time, Location, and Activity for our Hangout.
+</p>
+
+<select id="date">
+<option value=''>Choose a July Date 💜</option>
+<option>Wednesday, July 1, 2026</option>
+<option>Thursday, July 2, 2026</option>
+<option>Friday, July 3, 2026</option>
+<option>Saturday, July 4, 2026</option>
+<option>Sunday, July 5, 2026</option>
+<option>Monday, July 6, 2026</option>
+<option>Tuesday, July 7, 2026</option>
+<option>Wednesday, July 8, 2026</option>
+<option>Thursday, July 9, 2026</option>
+<option>Friday, July 10, 2026</option>
+<option>Saturday, July 11, 2026</option>
+<option>Sunday, July 12, 2026</option>
+<option>Monday, July 13, 2026</option>
+<option>Tuesday, July 14, 2026</option>
+<option>Wednesday, July 15, 2026</option>
+<option>Thursday, July 16, 2026</option>
+<option>Friday, July 17, 2026</option>
+<option>Saturday, July 18, 2026</option>
+<option>Sunday, July 19, 2026</option>
+<option>Monday, July 20, 2026</option>
+<option>Tuesday, July 21, 2026</option>
+<option>Wednesday, July 22, 2026</option>
+<option>Thursday, July 23, 2026</option>
+<option>Friday, July 24, 2026</option>
+<option>Saturday, July 25, 2026</option>
+<option>Sunday, July 26, 2026</option>
+<option>Monday, July 27, 2026</option>
+<option>Tuesday, July 28, 2026</option>
+<option>Wednesday, July 29, 2026</option>
+<option>Thursday, July 30, 2026</option>
+<option>Friday, July 31, 2026</option>
+</select>
+
+<br><select id="time"><option value=''>Choose a Time 🕒</option>
+    <option>12:00 AM</option>
+    <option>1:00 AM</option>
+    <option>2:00 AM</option>
+    <option>3:00 AM</option>
+    <option>4:00 AM</option>
+    <option>5:00 AM</option>
+    <option>6:00 AM</option>
+    <option>7:00 AM</option>
+    <option>8:00 AM</option>
+    <option>9:00 AM</option>
+    <option>10:00 AM</option>
+    <option>11:00 AM</option>
+    <option>12:00 PM</option>
+    <option>1:00 PM</option>
+    <option>2:00 PM</option>
+    <option>3:00 PM</option>
+    <option>4:00 PM</option>
+    <option>5:00 PM</option>
+    <option>6:00 PM</option>
+    <option>7:00 PM</option>
+    <option>8:00 PM</option>
+    <option>9:00 PM</option>
+    <option>10:00 PM</option>
+    <option>11:00 PM</option>
+</select>
+
+<br><select id="location"><option value=''>Choose a Location 📍</option>
+    <option>Calamba</option>
+    <option>Santo Tomas</option>
+    <option>Santa Rosa</option>
+</select>
+
+<br><select id="activity">
+    <option value="">Choose an Activity 🎉</option>
+    <option value="Fast Food Restaurant 🍽️">Fast Food Restaurant 🍽️</option>
+    <option value="Coffee Date ☕">Coffee Date ☕</option>
+    <option value="Nature 🌿">Nature 🌿</option>
+    <option value="Arcade 🎮">Arcade 🎮</option>
+    <option value="Movie 🍿">Movie 🍿</option>
+</select>
+
+<br><button onclick="finish()">Finish</button></div></section>
+
+<section id=p4 class=page><div class=card><h2>Our Hangout Date Receipt 💜</h2><div id=summary></div><hr><h3>📸 Send me a screenshot of this receipt. I can't wait to see you! 💜</h3></div></section>
+
+<script>
+function go(i){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(i).classList.add('active')}
+const noBtn = document.getElementById("no");
+
+noBtn.onmousemove = () => {
+    noBtn.style.transform =
+        `translate(${(Math.random() - 0.5) * 280}px, ${(Math.random() - 0.5) * 180}px)`;
+};
+
+function yes(){go('p3');conf();}
+function finish() {
+    const dateSelect = document.getElementById("date");
+    const timeSelect = document.getElementById("time");
+    const locationSelect = document.getElementById("location");
+    const activitySelect = document.getElementById("activity");
+    const summaryBox = document.getElementById("summary");
+
+    if (
+        dateSelect.value === "" ||
+        timeSelect.value === "" ||
+        locationSelect.value === "" ||
+        activitySelect.value === ""
+    ) {
+        alert("Please complete Date, Time, Location, and Activity!");
+        return;
+    }
+
+    summaryBox.innerHTML = `
+        <b>📅 Date:</b> ${dateSelect.value}<br>
+        <b>🕒 Time:</b> ${timeSelect.value}<br>
+        <b>📍 Location:</b> ${locationSelect.value}<br>
+        <b>🎉 Activity:</b> ${activitySelect.value}
+    `;
+
+    go("p4");
+}
+
+let c=cv,x=c.getContext('2d'),w,h,p=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight};rs();onresize=rs;
+function conf(){for(let i=0;i<220;i++)p.push({x:Math.random()*w,y:-10,vx:(Math.random()-.5)*5,vy:2+Math.random()*4,s:2+Math.random()*5})}
+(function a(){requestAnimationFrame(a);x.clearRect(0,0,w,h);p.forEach(o=>{o.x+=o.vx;o.y+=o.vy;x.fillRect(o.x,o.y,o.s,o.s)});p=p.filter(o=>o.y<h)})();
+</script></body></html>
